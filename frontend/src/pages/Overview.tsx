@@ -7,7 +7,7 @@
 
 import { useApp } from "../stores/AppStore";
 import { t } from "../i18n/dict";
-import { toSignalView } from "../services/signals/states";
+import { toSignalView, researchHeadline } from "../services/signals/states";
 import { api } from "../services/api/client";
 import { useEffect, useState } from "react";
 import type { WinrateResponse } from "../services/websocket/protocol";
@@ -24,6 +24,7 @@ export function OverviewPage() {
   }, [refreshOverview]);
 
   const view = toSignalView(state.prediction);
+  const rd = researchHeadline(view);
   const overall = win?.overall;
 
   return (
@@ -64,11 +65,16 @@ export function OverviewPage() {
           <div className="panel-head"><h3>{t("signal.title")}</h3></div>
           <div className="panel-body">
             <div className="ovw-signal">
-              <span className={`sig-big ${view.state.toLowerCase()}`}>
-                {view.direction === "NO_SIGNAL" ? t("signal.noSignal") : view.direction}
-              </span>
+              {rd ? (
+                <span className={`sig-big research-dir ${rd.toLowerCase()}`}>{rd}</span>
+              ) : (
+                <span className={`sig-big ${view.state.toLowerCase()}`}>
+                  {view.direction === "NO_SIGNAL" ? t("signal.noSignal") : view.direction}
+                </span>
+              )}
               {view.state === "RESEARCH_ONLY" && <span className="chip research">RESEARCH ONLY</span>}
             </div>
+            {rd && <p className="sig-unverified">{t("signal.unverified")}</p>}
             <p className="muted">{view.reasonText}</p>
           </div>
         </section>

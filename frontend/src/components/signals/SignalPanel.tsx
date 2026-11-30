@@ -6,13 +6,14 @@
 
 import { useApp } from "../../stores/AppStore";
 import { t } from "../../i18n/dict";
-import { toSignalView, confidenceLabel } from "../../services/signals/states";
+import { toSignalView, confidenceLabel, researchHeadline } from "../../services/signals/states";
 import type { UiSignalState } from "../../services/signals/states";
 import "./SignalPanel.css";
 
 export function SignalPanel() {
   const { state } = useApp();
   const view = toSignalView(state.prediction);
+  const rd = researchHeadline(view);
 
   return (
     <section className="panel sig-panel" data-testid="signal-panel" aria-label={t("signal.title")}>
@@ -23,14 +24,22 @@ export function SignalPanel() {
 
       <div className="panel-body">
         {/* the big direction block */}
-        <div className={`sig-hero ${view.state.toLowerCase()}`}>
-          <span className="sig-dir" data-testid="sig-direction">
-            {view.direction === "CALL" ? t("signal.call")
-             : view.direction === "PUT" ? t("signal.put")
-             : view.state === "RESEARCH_ONLY" && view.researchDirection
-               ? `${view.researchDirection} → ${t("signal.noSignal")}`
+        <div className={`sig-hero ${view.state.toLowerCase()}${rd ? " has-research" : ""}`}>
+          {rd ? (
+            <span className="sig-dir-wrap">
+              <span className={`sig-dir research-dir ${rd.toLowerCase()}`}
+                    data-testid="sig-direction">{rd}</span>
+              <span className="sig-unverified" data-testid="sig-unverified">
+                {t("signal.unverified")}
+              </span>
+            </span>
+          ) : (
+            <span className="sig-dir" data-testid="sig-direction">
+              {view.direction === "CALL" ? t("signal.call")
+               : view.direction === "PUT" ? t("signal.put")
                : t("signal.noSignal")}
-          </span>
+            </span>
+          )}
           <span className="chip research">{t("signal.research")}</span>
         </div>
 

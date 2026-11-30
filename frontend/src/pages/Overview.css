@@ -24,6 +24,10 @@
 .sig-big.no_signal, .sig-big.research_only { color: var(--neutral); }
 .sig-big.call { color: var(--pos); }
 .sig-big.put { color: var(--neg); }
+.sig-big.research-dir { opacity: 0.85; border-bottom: 2px dashed currentColor; }
+.sig-big.research-dir.call { color: var(--pos); }
+.sig-big.research-dir.put { color: var(--neg); }
+.sig-unverified { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-3); margin: 0 0 4px; }
 
 @media (max-width: 900px) {
   .ovw-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }

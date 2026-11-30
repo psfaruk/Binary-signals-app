@@ -48,3 +48,14 @@
   border-top: 1px dashed var(--line-1);
   padding-top: var(--sp-2);
 }
+
+/* Research direction: visibly NOT a trade signal — dashed, muted, labelled. */
+.sig-hero.has-research { border-style: dashed; }
+.sig-dir-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sig-dir.research-dir { opacity: 0.85; }
+.sig-dir.research-dir.call { color: var(--pos); }
+.sig-dir.research-dir.put { color: var(--neg); }
+.sig-unverified {
+  font-size: var(--fs-xs); font-weight: 600; color: var(--ink-3);
+  line-height: 1.35;
+}
