@@ -99,6 +99,18 @@ export function toSignalView(p: Prediction | null | undefined): SignalView {
   return unavailable(p.reason_code ?? "BELOW_ELIGIBILITY_THRESHOLD");
 }
 
+/**
+ * Research headline: the engine's own CALL/PUT preference, shown ONLY as
+ * an explicitly-labelled UNVERIFIED research direction. It is never
+ * actionable and never carries a confidence number — rules 1 and 2 above
+ * stay intact. Returns null for every other state.
+ */
+export function researchHeadline(v: SignalView): "CALL" | "PUT" | null {
+  if (v.state !== "RESEARCH_ONLY" || v.isActionable) return null;
+  return v.researchDirection === "CALL" || v.researchDirection === "PUT"
+    ? v.researchDirection : null;
+}
+
 function unavailable(reason: ReasonCode, opts?: { state?: UiSignalState }): SignalView {
   return {
     state: opts?.state ?? "NO_SIGNAL",

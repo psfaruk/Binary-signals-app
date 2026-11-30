@@ -8,7 +8,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { toSignalView, confidenceLabel, normalizeDirection, outcomeBadge, REASON_TEXT_BN } from "../src/services/signals/states";
+import { toSignalView, confidenceLabel, normalizeDirection, outcomeBadge, researchHeadline, REASON_TEXT_BN } from "../src/services/signals/states";
 import type { Prediction, ReasonCode } from "../src/services/websocket/protocol";
 
 const P = (p: Partial<Prediction>): Prediction => ({
@@ -98,5 +98,29 @@ describe("outcomeBadge", () => {
     expect(outcomeBadge(P({ correct: 0 }))).toBe("loss");
     expect(outcomeBadge(P({}))).toBe("ungraded");
     expect(outcomeBadge(P({ correct: null }))).toBe("ungraded");
+  });
+});
+
+describe("researchHeadline", () => {
+  it("research_only CALL/PUT → labelled direction, still never actionable", () => {
+    for (const d of ["CALL", "PUT"] as const) {
+      const v = toSignalView(P({ signal: d, research_only: true,
+        reason_code: "TIMING_UNVERIFIED", research_direction: d, research_confidence: 80 }));
+      expect(researchHeadline(v)).toBe(d);
+      expect(v.isActionable).toBe(false);
+      expect(v.confidence).toBeNull();
+    }
+  });
+
+  it("returns null for plain NO_SIGNAL, STALE, ERROR, and eligible frames", () => {
+    expect(researchHeadline(toSignalView(null))).toBeNull();
+    expect(researchHeadline(toSignalView(P({ reason_code: "DATA_STALE" })))).toBeNull();
+    expect(researchHeadline(toSignalView(P({ reason_code: "INTERNAL_ERROR" })))).toBeNull();
+    expect(researchHeadline(toSignalView(P({ signal: "CALL", confidence: 0.7, research_only: false })))).toBeNull();
+  });
+
+  it("research_only with no usable research direction → null", () => {
+    const v = toSignalView(P({ research_only: true, reason_code: "TIMING_UNVERIFIED", research_direction: null }));
+    expect(researchHeadline(v)).toBeNull();
   });
 });

@@ -15,6 +15,7 @@ export type Str =
   | "signal.target" | "signal.entry" | "signal.evidence" | "signal.opposing"
   | "signal.timingVerified" | "signal.modelValidated" | "signal.eligible"
   | "signal.call" | "signal.put" | "signal.noSignal" | "signal.research"
+  | "signal.unverified"
   | "feed.fresh" | "feed.staleSeconds" | "feed.lastTick" | "feed.health"
   | "overview.today" | "overview.feedHealth" | "overview.pairs"
   | "overview.recentResults" | "overview.dataFreshness" | "overview.truthState"
@@ -83,6 +84,7 @@ export const bn: Record<Str, string> = {
   "signal.put": "PUT",
   "signal.noSignal": "NO_SIGNAL",
   "signal.research": "RESEARCH",
+  "signal.unverified": "অযাচাইকৃত — শুধু গবেষণা, ট্রেড সিগন্যাল নয়",
   "feed.fresh": "ফ্রেশ",
   "feed.staleSeconds": "সেকেন্ড আগের ডেটা",
   "feed.lastTick": "শেষ টিক",
